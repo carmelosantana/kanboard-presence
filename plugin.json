@@ -9,6 +9,7 @@
     "php_version": ">=8.4",
     "requires": [],
     "recommends": [
-        { "plugin": "Agents", "min_version": "0.3.2", "reason": "badges agent users as bots and lights them on their JSON-RPC calls" }
+        { "plugin": "Agents", "min_version": "0.3.2", "reason": "badges agent users as bots and lights them on their JSON-RPC calls" },
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "theme colours for avatar status dots and bot badges" }
     ]
 }

@@ -87,8 +87,46 @@ class TemplatesTest extends Base
     {
         $html = $this->hook('template:config:application', ['values' => [], 'errors' => []]);
         $this->assertMatchesRegularExpression('/type="hidden" name="presence_enabled" value="0"/', $html);
-        // FormHelper::checkbox emits class="" between name and value.
         $this->assertMatchesRegularExpression('/type="checkbox" name="presence_enabled"[^>]* value="1"/', $html);
+    }
+
+    public function testApplicationRowFollowsTheSettingContract(): void
+    {
+        foreach (['0', '1'] as $enabled) {
+            $html = $this->hook('template:config:application', [
+                'values' => ['presence_enabled' => $enabled],
+                'errors' => [],
+            ]);
+            $document = new DOMDocument();
+            $document->loadHTML($html);
+            $xpath = new DOMXPath($document);
+
+            $this->assertSame(0, $xpath->query('//form | //*[@data-slot="settings-page" or @data-slot="save-bar"]')->length);
+            $rows = $xpath->query('//*[@data-slot="setting" and @data-kind="toggle"]');
+            $this->assertSame(1, $rows->length);
+            $row = $rows->item(0);
+
+            $fields = $xpath->query('.//input[@name="presence_enabled"]', $row);
+            $this->assertSame(2, $fields->length);
+            $this->assertSame('hidden', $fields->item(0)->getAttribute('type'));
+            $this->assertSame('0', $fields->item(0)->getAttribute('value'));
+
+            $switches = $xpath->query('./*[@data-part="control"]/input[@type="checkbox" and @role="switch" and @data-slot="switch"]', $row);
+            $this->assertSame(1, $switches->length);
+            $switch = $switches->item(0);
+            $this->assertSame($fields->item(1), $switch);
+            $this->assertSame('1', $switch->getAttribute('value'));
+            $this->assertSame($enabled === '1', $switch->hasAttribute('checked'));
+            $this->assertNotSame('', $switch->getAttribute('id'));
+            $this->assertSame($switch->getAttribute('id'), $xpath->evaluate('string(./label/@for)', $row));
+
+            $descriptions = $xpath->query('./*[@data-part="desc" and contains(concat(" ", normalize-space(@class), " "), " form-help ")]', $row);
+            $this->assertSame(1, $descriptions->length);
+            $description = $descriptions->item(0);
+            $this->assertSame('Shows the avatars of people active in a project in its header.', trim($description->textContent));
+            $this->assertNotSame('', $description->getAttribute('id'));
+            $this->assertSame($description->getAttribute('id'), $switch->getAttribute('aria-describedby'));
+        }
     }
 
     // Mock Response; Request falls back to superglobals for empty arrays, so every array passed is non-empty.

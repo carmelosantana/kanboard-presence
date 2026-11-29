@@ -1,0 +1,6 @@
+# Changelog
+
+## [Unreleased]
+
+- Use the Harbor settings row markup for the Presence toggle in Application settings.
+- Use Harbor theme colours for presence dots, rings and bot badges, with fallback colours when Harbor is absent.

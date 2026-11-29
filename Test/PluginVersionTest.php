@@ -20,10 +20,12 @@ class PluginVersionTest extends Base
     {
         $json = json_decode(file_get_contents(__DIR__.'/../plugin.json'), true);
         $this->assertSame([], $json['requires']);
-        $this->assertSame(['Agents'], array_column($json['recommends'], 'plugin'));
-        $this->assertSame('0.3.2', $json['recommends'][0]['min_version']);
-        $this->assertNotSame('', $json['recommends'][0]['reason'] ?? '');
-        $this->assertArrayNotHasKey('name', $json['recommends'][0]);
-        $this->assertArrayNotHasKey('version', $json['recommends'][0]);
+        $this->assertSame(['Agents', 'Harbor'], array_column($json['recommends'], 'plugin'));
+        $this->assertSame(['0.3.2', '2.3.0'], array_column($json['recommends'], 'min_version'));
+        foreach ($json['recommends'] as $dependency) {
+            $this->assertNotSame('', $dependency['reason'] ?? '');
+            $this->assertArrayNotHasKey('name', $dependency);
+            $this->assertArrayNotHasKey('version', $dependency);
+        }
     }
 }
