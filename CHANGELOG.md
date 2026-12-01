@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 1.2.0 — 2026-12-01
 
 - Use the Harbor settings kit for the Presence page in user profiles.
 
