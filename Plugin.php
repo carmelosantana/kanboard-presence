@@ -17,6 +17,11 @@ class Plugin extends Base
         $this->route->addRoute('presence/toggle', 'PresenceSettingsController', 'toggle', 'Presence');
 
         $container = $this->container;
+        $this->hook->on('kit:modules', static fn (string $controller, ?string $plugin): array =>
+            $controller === 'PresenceSettingsController' && $plugin === 'Presence' && $container['router']->getAction() === 'show'
+                ? ['settings']
+                : []
+        );
         $this->hook->on('template:project:header:after', [
             'template' => 'Presence:project/strip',
             'callable' => function (array $project = []) use ($container) {

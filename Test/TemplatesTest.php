@@ -1,6 +1,7 @@
 <?php
 require_once 'tests/units/Base.php';
 use KanboardTests\units\Base;
+use Kanboard\Core\Controller\AccessForbiddenException;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Core\Security\Role;
@@ -188,6 +189,38 @@ class TemplatesTest extends Base
         $this->assertTrue($s->isHidden(1));
         $this->controller(['REQUEST_METHOD' => 'POST'], ['_' => '1'], ['csrf_token' => $csrf, 'presence_hidden' => '0'])->save();
         $this->assertFalse($s->isHidden(1));
+        $this->controller(['REQUEST_METHOD' => 'POST'], ['_' => '1'], ['csrf_token' => $csrf, 'presence_hidden' => '1'])->save();
+        $this->assertTrue($s->isHidden(1));
+        $this->controller(['REQUEST_METHOD' => 'POST'], ['_' => '1'], ['csrf_token' => $csrf])->save();
+        $this->assertFalse($s->isHidden(1));
+    }
+
+    public function testSaveWritesOnlyTheSessionUser(): void
+    {
+        $bob = $this->container['userModel']->create(['username' => 'bob', 'name' => 'Bob']);
+        $settings = new PresenceSettings($this->container);
+        $this->assertFalse($settings->isHidden(1));
+        $this->assertFalse($settings->isHidden($bob));
+
+        $this->controller(['REQUEST_METHOD' => 'POST'], ['user_id' => $bob], [
+            'user_id' => $bob,
+            'presence_hidden' => '1',
+            'csrf_token' => $this->container['token']->getCSRFToken(),
+        ])->save();
+
+        $this->assertTrue($settings->isHidden(1));
+        $this->assertFalse($settings->isHidden($bob));
+    }
+
+    public function testSaveRefusesAMissingCsrfToken(): void
+    {
+        $settings = new PresenceSettings($this->container);
+        $this->expectException(AccessForbiddenException::class);
+        try {
+            $this->controller(['REQUEST_METHOD' => 'POST'], ['user_id' => 1], ['presence_hidden' => '1'])->save();
+        } finally {
+            $this->assertFalse($settings->isHidden(1));
+        }
     }
 
     public function testProfileSidebarItemOnlyOnOwnProfile(): void
