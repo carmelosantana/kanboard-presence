@@ -52,6 +52,18 @@ class TemplatesTest extends Base
         $this->assertStringContainsString('title="admin — offline"', $html);
     }
 
+    public function testStripFoldsMembersPastEightIntoACount(): void
+    {
+        $roles = new ProjectUserRoleModel($this->container);
+        foreach (range(1, 10) as $n) {
+            $roles->addUser($this->pid, $this->container['userModel']->create(['username' => 'member'.$n]), Role::PROJECT_MEMBER);
+        }
+
+        $html = $this->hook('template:project:header:after', ['project' => ['id' => $this->pid]]);
+        $this->assertSame(8, substr_count($html, 'class="presence-plate"'));
+        $this->assertMatchesRegularExpression('~<small title="[^"]*member\d+[^"]*">\+3</small>~', $html);
+    }
+
     public function testMountRendersOnLayoutBottomWithoutInlineScript(): void
     {
         $html = $this->hook('template:layout:bottom');
