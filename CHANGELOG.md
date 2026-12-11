@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — 2026-12-11
+
+- The project strip folds past eight members into a count.
+- The menu entry shows the current state and reads "Appear offline" or "Appear online".
+
 ## 1.2.0 — 2026-12-01
 
 - Use the Harbor settings kit for the Presence page in user profiles.
