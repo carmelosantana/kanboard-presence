@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 — Unreleased
+## 1.4.0 — 2026-12-19
 
 - Add the `presence_members` MCP tool: agents can list who is online, away or offline in a project they can open. It needs McpServer 0.7.0.
 
