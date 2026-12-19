@@ -1,7 +1,7 @@
 {
     "name": "Presence",
     "description": "See which project members are online, away or offline — with agent users badged as bots. Privacy-first: opt-out per user, admin off switch, no activity history.",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "author": "Carmelo Santana",
     "homepage": "https://github.com/carmelosantana/kanboard-presence",
     "license": "MIT",
@@ -10,6 +10,7 @@
     "requires": [],
     "recommends": [
         { "plugin": "Agents", "min_version": "0.3.2", "reason": "badges agent users as bots and lights them on their JSON-RPC calls" },
-        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "theme colours for avatar status dots and bot badges" }
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "theme colours for avatar status dots and bot badges" },
+        { "plugin": "McpServer", "min_version": "0.7.0", "reason": "lets agents see who is online in a project" }
     ]
 }
