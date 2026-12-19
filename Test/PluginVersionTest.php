@@ -10,7 +10,7 @@ class PluginVersionTest extends Base
     public function testVersionIsAligned(): void
     {
         $json = json_decode(file_get_contents(__DIR__.'/../plugin.json'), true);
-        $this->assertSame('1.3.0', $json['version']);
+        $this->assertSame('1.4.0', $json['version']);
         $this->assertSame($json['version'], (new Plugin($this->container))->getPluginVersion());
     }
 
@@ -20,8 +20,8 @@ class PluginVersionTest extends Base
     {
         $json = json_decode(file_get_contents(__DIR__.'/../plugin.json'), true);
         $this->assertSame([], $json['requires']);
-        $this->assertSame(['Agents', 'Harbor'], array_column($json['recommends'], 'plugin'));
-        $this->assertSame(['0.3.2', '2.3.0'], array_column($json['recommends'], 'min_version'));
+        $this->assertSame(['Agents', 'Harbor', 'McpServer'], array_column($json['recommends'], 'plugin'));
+        $this->assertSame(['0.3.2', '2.3.0', '0.7.0'], array_column($json['recommends'], 'min_version'));
         foreach ($json['recommends'] as $dependency) {
             $this->assertNotSame('', $dependency['reason'] ?? '');
             $this->assertArrayNotHasKey('name', $dependency);

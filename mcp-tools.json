@@ -1,0 +1,23 @@
+{
+    "plugin": "Presence",
+    "version": "1.4.0",
+    "tools": [
+        {
+            "name": "presence_members",
+            "title": "Presence of project members",
+            "description": "Presence: list who is online, away or offline among the members of one project you can open. Use it before asking a person for something or handing work over. Presence covers the whole Kanboard site, so online does not mean working in this project. People who choose to appear offline are listed as offline. Agents are left out unless include_agents is true, and agents connected only through MCP can show as offline while working.",
+            "profiles": ["full", "admin"],
+            "readTokens": true,
+            "annotations": {"readOnlyHint": true},
+            "argumentSchemas": {
+                "project_id": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+                "include_agents": {"type": "boolean", "description": "Also list agent accounts. Default false."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 200, "description": "Members to return, online first. Default 50."}
+            },
+            "actions": [
+                {"name": "list", "handler": "listMembers", "params": {"required": ["project_id"], "optional": ["include_agents", "limit"]}, "errors": []}
+            ]
+        }
+    ],
+    "errors": {}
+}

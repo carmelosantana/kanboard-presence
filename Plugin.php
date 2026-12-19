@@ -47,10 +47,16 @@ class Plugin extends Base
         (new Model\WebRecorder($this->container))->record();
     }
 
+    // Called by McpServer when it is installed; see mcp-tools.json.
+    public function getMcpHandlers(): array
+    {
+        return ['listMembers' => (new Model\McpPresence($this->container))->listMembers(...)];
+    }
+
     public function getPluginName(): string        { return 'Presence'; }
     public function getPluginDescription(): string { return t('See which project members are online, away or offline.'); }
     public function getPluginAuthor(): string      { return 'Carmelo Santana'; }
-    public function getPluginVersion(): string     { return '1.3.0'; }
+    public function getPluginVersion(): string     { return '1.4.0'; }
     public function getPluginHomepage(): string    { return 'https://github.com/carmelosantana/kanboard-presence'; }
     public function getCompatibleVersion(): string { return '>=1.2.47'; }
 }

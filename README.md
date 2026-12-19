@@ -56,6 +56,21 @@ online when they make an authenticated JSON-RPC call with their personal token (
 application token, the `jsonrpc` user, belong to no user and record nothing). Without Agents, human
 presence works unchanged and nobody is flagged as a bot.
 
+## MCP tools
+
+With [McpServer](https://github.com/carmelosantana/kanboard-mcp-server) `>=0.7.0`, agents get one read tool. Presence works
+unchanged without it.
+
+| Tool | Action | Who may call it | What it returns |
+|---|---|---|---|
+| `presence_members` | `list` | anyone who can open the project, including with a read-only token | each member's name and state, with counts |
+
+- The answer follows the same privacy rules as the project strip. Someone who appears offline is listed as offline,
+  with nothing to tell them apart, and a caller who appears offline gets no members.
+- There are no timestamps, usernames, email addresses or avatars in the answer, and calling the tool records nothing.
+- Agents are left out unless `include_agents` is true. `agents_left_out` says how many.
+- An agent that works only through MCP is not recorded as active, so it can show as offline while it works.
+
 ## For theme authors
 
 Presence renders stock markup that themes can restyle, or hide and replace, without overriding any
